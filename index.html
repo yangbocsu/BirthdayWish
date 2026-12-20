@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>有一份生日惊喜送给你</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(#bbacc955 1px,transparent 1.5px) 0 0/20px 20px,linear-gradient(130deg,#ffe4ed,#fff6db 50%,#d9edff);color:#342744;font:16px system-ui;overflow:hidden}main,section{position:fixed;inset:0;display:grid;place-items:center}article,aside{background:#fffdf8;border:2px solid;border-radius:17px;box-shadow:5px 6px #39294b;overflow:hidden;text-align:center;animation:pop .38s backwards}article{width:min(88vw,405px);padding-bottom:30px}header{background:var(--c,#ffadc7);padding:10px 16px;text-align:left;border-bottom:2px solid;font:bold 13px monospace;letter-spacing:1px}header span{float:right}b{display:block;font-size:76px;margin:28px auto 12px;animation:float 2s infinite}h1{font-size:clamp(23px,6vw,32px);margin:0 12px;overflow-wrap:anywhere}p{line-height:1.8;margin:12px 10px 22px}button{cursor:pointer;background:#ffadc7;color:inherit;border:2px solid;border-radius:30px;font:bold 16px system-ui;padding:11px 30px;box-shadow:3px 3px}button:active{transform:translate(3px,3px);box-shadow:none}aside{position:absolute;width: min(215px,52vw);border-radius:10px;font-size:clamp(14px,3.7vw,17px);box-shadow:3px 4px;background:color-mix(in srgb,var(--c) 18%,white);font-weight:bold}aside header{padding:6px 10px;font-size:11px}aside div{padding:18px 0}i{position:fixed;top:-20px;width:9px;height:15px;animation:rain 3s linear infinite;pointer-events:none}footer{position:fixed;right:14px;bottom:14px}footer button{background:white;font-size:13px;padding:7px 14px}[hidden]{display:none} @keyframes pop{from{opacity:0;transform:scale(.5)}75%{transform:scale(1.04)}}@keyframes float{50%{transform:translateY(-6px) rotate(5deg)}}@keyframes rain{to{transform:translate(8vw,110vh) rotate(720deg)}}
+
+aside{background-color:#fffdf8;background-color:color-mix(in srgb,var(--c) 18%,white)}
+section,main{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+section{overflow:auto;padding:10px}article{max-width:96%}
+footer{bottom:calc(12px + env(safe-area-inset-bottom));right:calc(12px + env(safe-area-inset-right))}
+button{touch-action:manipulation;min-height:44px}
+@media(max-height:480px){b{font-size:42px;margin:5px auto}article{padding-bottom:12px}p{margin:5px auto;font-size:14px}h1{font-size:22px}header{padding:6px}footer{bottom:3px;right:6px}}
+@media(max-width:540px) and (max-height:480px){footer{display:none}}
+</style>
+<main></main><section><article><header>♥ BIRTHDAY.EXE <span>－ □ ×</span></header><b>🎁</b><h1>你有一份生日惊喜</h1><p>今天，整个屏幕都属于你。</p><button id="start">拆开礼物 ↗</button></article></section><footer><button id="screenBtn">全屏</button></footer>
+<script>
+const wishes='生日快乐呀！|天天睡到自然醒|想见的人都能见到|好运正在赶来|烦恼一键清空|吃到最好吃的蛋糕|永远有人懂你|钱包鼓鼓的|今天你最大！|大胆去做喜欢的事|每年都一起吹蜡烛|快乐不限量|一路都有好风景|被生活温柔以待|所求皆如愿|常有意外的惊喜|健康平安每一天|攒下好多好多笑脸|新一岁，自由自在|愿你一直闪闪发光'.split('|')
+const colors=['#ffafca','#aee4ff','#ffe083','#b3efd2','#d5bcff'],main=document.querySelector('main'),panel=document.querySelector('section'),btn=document.querySelector('#start'),fs=document.querySelector('footer button')
+if(!document.fullscreenEnabled)fs.hidden=true
+fs.onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch{fs.hidden=true}}
+document.onfullscreenchange=()=>fs.textContent=document.fullscreenElement?'退出全屏':'全屏'
+window.addEventListener('resize',()=>document.querySelectorAll('aside').forEach(a=>a.place()))
+btn.onclick=()=>{
+panel.hidden=true;main.replaceChildren()
+let cols=Math.ceil(main.clientWidth/175),rows=Math.ceil(main.clientHeight/82),n=cols*rows,k=0,order=Array.from({length:n},(_,j)=>j).sort(()=>Math.random()-.5)
+function show(){
+let j=order[k%n],a=document.createElement('aside')
+a.style.setProperty('--c',colors[k%5])
+a.innerHTML='<header>♥ 祝福 #'+String(k+1).padStart(2,'0')+'<span>－ □ ×</span></header><div>'+wishes[k%wishes.length]+'</div>'
+main.append(a)
+a.place=()=>{a.style.left=Math.max(0,Math.min(main.clientWidth-a.offsetWidth-6,(j%cols+.35+Math.random()*.3)*main.clientWidth/cols-a.offsetWidth/2))+'px'
+a.style.top=Math.max(0,Math.min(main.clientHeight-a.offsetHeight-6,(Math.floor(j/cols)+.32+Math.random()*.36)*main.clientHeight/rows-a.offsetHeight/2))+'px'};a.place()
+if(++k<Math.max(n,24))setTimeout(show,Math.min(190,5600/n))
+else setTimeout(finish,850)
+}
+show()
+}
+function finish(){
+for(let j=0;j<80;j++){let a=document.createElement('i');a.style.cssText='left:'+Math.random()*100+'%;background:'+colors[j%5]+';animation-duration:'+(2+Math.random()*3)+'s;animation-delay:'+Math.random()*2+'s';main.append(a)}
+document.querySelector('b').textContent='🎂'
+document.querySelector('h1').textContent='生日快乐！'
+document.querySelector('p').innerHTML='愿你许下的愿望，一个个实现。<br>明年今天，我们再一起吃蛋糕！'
+btn.textContent='再收一次祝福 ♡';panel.hidden=false
+}
+</script></html>
